@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Our Special Space</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- Tab Navigation Buttons -->
+    <div class="tab-navigation">
+        <button class="tab-btn active" onclick="openTab('letter-section')">💌 The Letter</button>
+        <button class="tab-btn" onclick="openTab('images-section')">📸 Images</button>
+        <button class="tab-btn" onclick="openTab('song-section')">🎵 Our Song</button>
+    </div>
+
+    <!-- 1. LETTER SECTION -->
+    <div id="letter-section" class="tab-content active-content">
+        <div class="card">
+            <h2>Dearest Unzila, ❤️</h2>
+            <p>I am writing this letter to tell you everything that has been building up in my heart. ✨ Sometimes, the rush of daily life doesn't give us the space to truly stop and express what matters most, so I wanted to put my feelings into words for you. 📝✍️</p>
+            
+            <p>From the moment you became a part of my life, everything changed for the better. 🌟 You have this incredible ability to bring light into the quietest corners of my world. ☀️ When I think about what makes me genuinely happy, my mind immediately goes to you—your laugh, your kindness, and the simple comfort of knowing you are there. 🥰 You are my calm in the middle of any storm, and just knowing I have you by my side gives me a sense of peace that I never knew I was missing. 🕊️✨</p>
+            
+            <p>I love the way we can talk about absolutely everything, or just sit together in complete silence without it ever feeling awkward. 💬❤️ With you, I can completely be myself, without any pretense or filters. You see me for who I am, and you accept it all. That kind of safety and connection is rare, and I do not take a single second of it for granted. 🔒🌹 You inspire me to be a better person, not because you ask me to, but simply because the way you live and love makes me want to match that energy. 💪❤️</p>
+            
+            <p>Looking ahead, I see you in all my plans. 🌍✨ I want to share the big milestones with you, but I also want the quiet, ordinary moments—the morning coffees ☕, the rainy days 🌧️, the late-night conversations 🌙, and the simple weekend routines. Every memory we have built so far is something I hold close, and I look forward to creating so many more with you as time goes on. ⏰͈💞 Thank you for being exactly who you are, for your warmth, and for bringing so much meaning into my days. You are deeply loved, more than words can fully capture. 💖👑</p>
+            
+            <h3 style="text-align: right; margin-top: 20px; color: #ff4d6d;">From Shaheer khan</h3>
+        </div>
+    </div>
+
+    <!-- 2. IMAGES SECTION -->
+    <div id="images-section" class="tab-content">
+        <div class="gallery-grid">
+            <img src="photo1.jpg" alt="Memory 1">
+            <img src="photo2.png" alt="Memory 2">
+            <img src="photo 3.jpg" alt="Memory 3">
+            <img src="photo 4.jpg" alt="Memory 4">
+            <img src="photo 5.jpg" alt="Memory 5">
+            <img src="photo 6.jpg" alt="Memory 6">
+            <img src="photo 7.jpg" alt="Memory 7">
+        </div>
+    </div>
+
+    <!-- 3. SONG SECTION -->
+    <div id="song-section" class="tab-content">
+        <div class="music-player">
+            <div class="player-artwork-container">
+                <img src="photo2.png" alt="Artwork 1" class="player-album-art">
+                <img src="images.jpg" alt="Artwork 2" class="player-album-art">
+            </div>
+            <h3>Playing Our Favorite Track</h3>
+            <audio id="bg-music" controls loop>
+                <source src="romantic-song.mp3" type="audio/mpeg">
+                Your browser does not support the audio element.
+            </audio>
+        </div>
+    </div>
+
+    <!-- Script to handle switching sections and autoplay logic -->
+    <script>
+        function openTab(tabId) {
+            const contents = document.querySelectorAll('.tab-content');
+            contents.forEach(content => content.classList.remove('active-content'));
+            
+            const buttons = document.querySelectorAll('.tab-btn');
+            buttons.forEach(btn => btn.classList.remove('active'));
+            
+            document.getElementById(tabId).classList.add('active-content');
+            event.currentTarget.classList.add('active');
+        }
+
+        // Autoplay logic that bypasses mobile browser security blocks
+        window.addEventListener('click', () => {
+            const audio = document.getElementById('bg-music');
+            if (audio.paused) {
+                audio.play();
+            }
+        }, { once: true }); // Only runs the first time they tap the screen
+    </script>
+</body>
+</html>

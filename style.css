@@ -1,0 +1,96 @@
+*/* Center Layout */
+body {
+    font-family: 'Arial', sans-serif;
+    background-color: #fff0f3;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 20px;
+}
+
+/* Navigation Menu */
+.tab-navigation {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 25px;
+}
+
+.tab-btn {
+    background-color: #ffccd5;
+    border: none;
+    padding: 12px 24px;
+    font-size: 16px;
+    font-weight: bold;
+    color: #c9184a;
+    border-radius: 20px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.tab-btn:hover, .tab-btn.active {
+    background-color: #ff4d6d;
+    color: white;
+}
+
+/* Section Hiding/Showing Logic */
+.tab-content {
+    display: none; /* Keeps sections hidden by default */
+    width: 100%;
+    max-width: 500px;
+}
+
+.tab-content.active-content {
+    display: block; /* Shows only the active section */
+}
+
+/* Letter Card Style */
+.card {
+    background: white;
+    padding: 25px;
+    border-radius: 15px;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+    text-align: center;
+    color: #590d22;
+}
+
+/* Gallery Layout */
+.gallery-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 15px;
+}
+
+.gallery-grid img {
+    width: 100%;
+    height: 180px;
+    object-fit: cover;
+    border-radius: 10px;
+}
+
+/* Music Section Layout */
+.music-player {
+    background: white;
+    padding: 20px;
+    border-radius: 15px;
+    text-align: center;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+}
+
+.player-artwork-container {
+    display: flex;
+    justify-content: center;
+    gap: 15px;
+    margin-bottom: 15px;
+}
+
+.player-album-art {
+    width: 110px;
+    height: 110px;
+    object-fit: cover;
+    border-radius: 12px;
+}
+
+audio {
+    width: 100%;
+    margin-top: 10px;
+}
